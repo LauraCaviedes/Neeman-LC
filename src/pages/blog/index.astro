@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/Base.astro';
+import TarjetaArticulo from '../../components/TarjetaArticulo.astro';
+import { articulos } from '../../data/articulos';
+---
+<Base titulo="Blog de física" descripcion="Artículos de física explicados con calma: partículas, sonido, aerodinámica, el CERN y programación.">
+  <section class="cabecera-pagina">
+    <div class="contenedor">
+      <span class="antetitulo">Blog</span>
+      <h1>Física para curiosos</h1>
+      <p>Escribo sobre las preguntas que me parecen más bonitas de la física, explicadas para que cualquier persona las pueda seguir.</p>
+    </div>
+  </section>
+  <section class="seccion">
+    <div class="contenedor rejilla">
+      {articulos.map((a) => <TarjetaArticulo a={a} />)}
+    </div>
+  </section>
+  <section class="seccion seccion-alterna banda-cta">
+    <div class="contenedor">
+      <h2>¿Hay un tema que quieras que explique?</h2>
+      <p>Cuéntamelo y lo tengo en cuenta para los próximos artículos.</p>
+      <a class="btn" href="/#contacto">Proponer un tema</a>
+    </div>
+  </section>
+</Base>

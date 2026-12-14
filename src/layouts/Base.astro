@@ -1,0 +1,55 @@
+---
+import '../styles/global.css';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  titulo?: string;
+  descripcion?: string;
+  imagen?: string;
+  mathjax?: boolean;
+}
+
+const {
+  titulo,
+  descripcion = 'Soy Laura Caviedes, física de partículas (experimento ATLAS, CERN) y estudiante de doctorado en IA y ética algorítmica. Proyectos, blog de física y cursos de programación.',
+  imagen = '/img/laura-perfil.webp',
+  mathjax = false,
+} = Astro.props;
+
+const tituloCompleto = titulo ? `${titulo} · Laura Caviedes` : 'Laura Caviedes · Física de partículas, IA y programación';
+const url = new URL(Astro.url.pathname, Astro.site);
+const urlImagen = new URL(imagen, Astro.site);
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{tituloCompleto}</title>
+    <meta name="description" content={descripcion} />
+    <link rel="canonical" href={url} />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_CO" />
+    <meta property="og:url" content={url} />
+    <meta property="og:title" content={tituloCompleto} />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:image" content={urlImagen} />
+    {mathjax && (
+      <>
+        <script is:inline>
+          window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] }, svg: { fontCache: 'global' } };
+        </script>
+        <script is:inline async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+      </>
+    )}
+  </head>
+  <body>
+    <Nav />
+    <main>
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

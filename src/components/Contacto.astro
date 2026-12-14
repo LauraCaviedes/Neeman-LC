@@ -1,0 +1,39 @@
+---
+// Formulario de contacto (FormSubmit envía los mensajes a tu correo).
+---
+<section id="contacto" class="seccion">
+  <div class="contenedor contacto">
+    <div>
+      <span class="antetitulo">Contacto</span>
+      <h2>¿Hablamos?</h2>
+      <p>Si quieres clases de programación o de física, tienes una idea de proyecto o te interesa colaborar en investigación, escríbeme. Respondo todos los mensajes.</p>
+      <ul class="datos-contacto">
+        <li>✉️ <a href="mailto:laura.j.caviedes.b@gmail.com">laura.j.caviedes.b@gmail.com</a></li>
+        <li>💼 <a href="https://www.linkedin.com/in/laura-j-caviedes-b-a5477b1b5" target="_blank" rel="noopener">LinkedIn</a></li>
+      </ul>
+    </div>
+
+    <form class="formulario" action="https://formsubmit.co/d5dab503716d2cd30fc6837142234101" method="POST">
+      <label>Nombre
+        <input type="text" name="nombre" autocomplete="name" required />
+      </label>
+      <label>Correo
+        <input type="email" name="email" autocomplete="email" required />
+      </label>
+      <label>Asunto
+        <input type="text" name="_subject" required />
+      </label>
+      <label>Mensaje
+        <textarea name="mensaje" rows="5" required></textarea>
+      </label>
+      <input type="hidden" name="_next" value="https://neemanlc.vercel.app/gracias" />
+      <input type="hidden" name="_captcha" value="false" />
+      <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
+      <label class="check">
+        <input type="checkbox" required />
+        <span>Acepto la <a href="/privacidad" target="_blank">política de tratamiento de datos</a>.</span>
+      </label>
+      <button type="submit" class="btn">Enviar mensaje</button>
+    </form>
+  </div>
+</section>

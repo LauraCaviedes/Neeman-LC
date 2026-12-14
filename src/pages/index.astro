@@ -1,0 +1,157 @@
+---
+import Base from '../layouts/Base.astro';
+import Contacto from '../components/Contacto.astro';
+import TarjetaProyecto from '../components/TarjetaProyecto.astro';
+import TarjetaArticulo from '../components/TarjetaArticulo.astro';
+import { grupos } from '../data/proyectos';
+import { articulos } from '../data/articulos';
+
+const destacados = grupos.flatMap((g) => g.proyectos).filter((p) => p.destacado);
+const recientes = articulos.slice(0, 3);
+---
+<Base>
+  <!-- ================= PRESENTACIÓN ================= -->
+  <section class="hero">
+    <div class="contenedor">
+      <div class="hero-texto">
+        <span class="antetitulo">Física · Inteligencia artificial · Programación</span>
+        <h1>Hola, soy Laura. <span>Física de partículas que ahora trabaja con IA.</span></h1>
+        <p>
+          Trabajé con el experimento ATLAS del CERN y ahora estoy haciendo un doctorado en inteligencia
+          artificial y ética algorítmica. Además, programo, construyo herramientas y doy clases.
+        </p>
+        <div class="botones">
+          <a class="btn" href="/proyectos">Ver mis proyectos</a>
+          <a class="btn btn-borde" href="#contacto">Escríbeme</a>
+        </div>
+        <ul class="credenciales">
+          <li>Colaboración ATLAS · CERN</li>
+          <li>Breakthrough Prize 2025 (como parte de ATLAS)</li>
+          <li>Pregrado y maestría en Física</li>
+          <li>Doctorado en IA, en curso</li>
+        </ul>
+      </div>
+      <img class="hero-foto" src="/img/laura-perfil.webp" alt="Laura Caviedes" width="354" height="472" />
+    </div>
+  </section>
+
+  <!-- ================= SOBRE MÍ ================= -->
+  <section id="sobre-mi" class="seccion seccion-alterna">
+    <div class="contenedor sobre-mi">
+      <div class="sobre-mi-foto">
+        <img src="/img/laura-sobre-mi.webp" alt="Laura Caviedes" width="900" height="1056" loading="lazy" />
+      </div>
+      <div class="sobre-mi-texto">
+        <span class="antetitulo">Sobre mí</span>
+        <h2>Me gusta entender cómo funcionan las cosas, y después explicarlas</h2>
+
+        <p>
+          Estudié Física y luego hice una maestría en física de partículas. Durante esos años trabajé con
+          la colaboración ATLAS, uno de los experimentos del Gran Colisionador de Hadrones (LHC) del CERN.
+          Mi trabajo consistía en calibrar algoritmos que ayudan a reconocer qué partículas salen de cada
+          colisión. Ahí aprendí algo que me acompaña hasta hoy: un buen resultado depende tanto de la
+          física como del código que la procesa.
+        </p>
+
+        <p>
+          Por eso mi doctorado va justo en esa dirección. El LHC se está preparando para su versión de alta
+          luminosidad (HL-LHC), que va a producir muchísimos más datos de los que hoy alcanzamos a procesar.
+          Quiero desarrollar algoritmos de IA que hagan ese procesamiento más rápido sin cambiar la física
+          que se mide. Y como mi doctorado también es en ética algorítmica, me importa que esos modelos se
+          puedan revisar y entender, no solo que funcionen.
+        </p>
+
+        <p class="destacado">
+          Me gusta la ciencia difícil, pero me gusta todavía más cuando alguien me dice «ahora sí entendí».
+        </p>
+
+        <p>
+          Fuera de la investigación programo por gusto: he hecho aplicaciones web para eventos deportivos,
+          juegos para mi familia y herramientas para estudiantes. También enseño. He dado cursos de Python
+          a niños y jóvenes, y escribo en el blog sobre física para cualquier persona con curiosidad.
+        </p>
+
+        <p>
+          Y algo más personal: mi fe es una parte importante de quién soy y de la forma en que trabajo.
+        </p>
+
+        <div class="botones">
+          <a class="btn btn-borde" href="https://www.linkedin.com/in/laura-j-caviedes-b-a5477b1b5" target="_blank" rel="noopener">Ver mi LinkedIn</a>
+          <a class="btn btn-borde" href="https://inspirehep.net/authors/2771261" target="_blank" rel="noopener">Ver mis publicaciones</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= LO QUE HAGO ================= -->
+  <section class="seccion">
+    <div class="contenedor">
+      <div class="encabezado-seccion">
+        <span class="antetitulo">Lo que hago</span>
+        <h2>Tres cosas que se alimentan entre sí</h2>
+      </div>
+      <div class="rejilla">
+        <div class="tarjeta">
+          <div class="icono">⚛️</div>
+          <h3>Investigación</h3>
+          <p>Física de partículas e inteligencia artificial: algoritmos rápidos que respetan la física y que se pueden auditar.</p>
+          <div class="pie"><a class="enlace-flecha" href="/proyectos#fisica">Ver investigación →</a></div>
+        </div>
+        <div class="tarjeta">
+          <div class="icono">💻</div>
+          <h3>Desarrollo</h3>
+          <p>Aplicaciones web, simulaciones y herramientas pequeñas que resuelven problemas reales.</p>
+          <div class="pie"><a class="enlace-flecha" href="/proyectos#desarrollo">Ver desarrollos →</a></div>
+        </div>
+        <div class="tarjeta">
+          <div class="icono">📚</div>
+          <h3>Enseñanza</h3>
+          <p>Clases y cursos de programación y física, y un blog para aprender ciencia paso a paso.</p>
+          <div class="pie"><a class="enlace-flecha" href="/productos">Ver cursos →</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PROYECTOS DESTACADOS ================= -->
+  <section class="seccion seccion-alterna">
+    <div class="contenedor">
+      <div class="encabezado-seccion">
+        <span class="antetitulo">Proyectos</span>
+        <h2>Algunos trabajos destacados</h2>
+        <p>De la calibración de detectores en el CERN a aplicaciones web hechas desde cero.</p>
+      </div>
+      <div class="rejilla">
+        {destacados.map((p) => <TarjetaProyecto p={p} />)}
+      </div>
+      <div class="ver-todo"><a class="btn" href="/proyectos">Ver todos los proyectos</a></div>
+    </div>
+  </section>
+
+  <!-- ================= BLOG ================= -->
+  <section class="seccion">
+    <div class="contenedor">
+      <div class="encabezado-seccion">
+        <span class="antetitulo">Blog</span>
+        <h2>Física para curiosos</h2>
+        <p>Artículos para entender el universo sin necesidad de ser físico.</p>
+      </div>
+      <div class="rejilla">
+        {recientes.map((a) => <TarjetaArticulo a={a} />)}
+      </div>
+      <div class="ver-todo"><a class="btn btn-borde" href="/blog">Ir al blog</a></div>
+    </div>
+  </section>
+
+  <!-- ================= CURSOS ================= -->
+  <section class="seccion seccion-alterna banda-cta">
+    <div class="contenedor">
+      <span class="antetitulo">Cursos y productos</span>
+      <h2>Aprender a programar puede ser divertido</h2>
+      <p>Cursos de Python para niños y jóvenes en los que cada estudiante crea su propio videojuego, y plantillas para organizar tus hábitos.</p>
+      <a class="btn" href="/productos">Ver cursos y productos</a>
+    </div>
+  </section>
+
+  <Contacto />
+</Base>

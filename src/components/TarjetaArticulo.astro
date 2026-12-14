@@ -1,0 +1,13 @@
+---
+import type { Articulo } from '../data/articulos';
+interface Props { a: Articulo }
+const { a } = Astro.props;
+---
+<a class="tarjeta tarjeta-articulo" href={`/blog/${a.slug}`}>
+  <img src={a.imagen} alt="" loading="lazy" />
+  <div class="cuerpo">
+    <span class="categoria">{a.categoria}</span>
+    <h3>{a.titulo}</h3>
+    <p>{a.resumen}</p>
+  </div>
+</a>

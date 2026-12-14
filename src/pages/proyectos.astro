@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import TarjetaProyecto from '../components/TarjetaProyecto.astro';
+import { grupos } from '../data/proyectos';
+---
+<Base titulo="Proyectos" descripcion="Proyectos de Laura Caviedes: física de partículas en ATLAS, machine learning, desarrollo web y simulaciones.">
+  <section class="cabecera-pagina">
+    <div class="contenedor">
+      <span class="antetitulo">Proyectos</span>
+      <h1>Lo que he construido e investigado</h1>
+      <p>Trabajos de física de partículas, aplicaciones y simulaciones. En cada uno cuento qué hice y dónde puedes ver más.</p>
+      <nav class="indice" aria-label="Áreas">
+        {grupos.map((g) => <a class="btn btn-borde btn-pequeno" href={`#${g.id}`}>{g.titulo}</a>)}
+      </nav>
+    </div>
+  </section>
+
+  {grupos.map((g, i) => (
+    <section id={g.id} class={`seccion ${i % 2 === 0 ? 'seccion-alterna' : ''}`}>
+      <div class="contenedor">
+        <div class="encabezado-seccion">
+          <h2>{g.titulo}</h2>
+          <p>{g.intro}</p>
+        </div>
+        <div class="rejilla">
+          {g.proyectos.map((p) => <TarjetaProyecto p={p} />)}
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <section class="seccion banda-cta">
+    <div class="contenedor">
+      <h2>¿Quieres saber más o trabajar en algo parecido?</h2>
+      <p>Cuéntame tu idea y miramos cómo puedo ayudarte.</p>
+      <a class="btn" href="/#contacto">Escríbeme</a>
+    </div>
+  </section>
+</Base>

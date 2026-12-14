@@ -1,0 +1,17 @@
+---
+import type { Proyecto } from '../data/proyectos';
+interface Props { p: Proyecto }
+const { p } = Astro.props;
+---
+<article class="tarjeta">
+  <h3>{p.titulo}</h3>
+  <ul class="etiquetas">{p.etiquetas.map((e) => <li>{e}</li>)}</ul>
+  <p>{p.descripcion}</p>
+  {p.rol && <p class="rol">{p.rol}</p>}
+  <div class="pie">
+    {p.enlace && (
+      <a class="enlace-flecha" href={p.enlace} target="_blank" rel="noopener">{p.textoEnlace ?? 'Ver más'} →</a>
+    )}
+    {p.estado && <span class="estado">{p.estado}</span>}
+  </div>
+</article>

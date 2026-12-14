@@ -1,0 +1,60 @@
+---
+import Base from '../layouts/Base.astro';
+import { productos } from '../data/productos';
+---
+<Base titulo="Cursos y productos" descripcion="Cursos de programación de videojuegos con Python para niños y jóvenes, y plantillas digitales de Laura Caviedes.">
+  <section class="cabecera-pagina">
+    <div class="contenedor">
+      <span class="antetitulo">Cursos y productos</span>
+      <h1>Aprender, organizarse y crear</h1>
+      <p>Cursos de programación para niños y jóvenes, y plantillas que yo misma uso para organizarme.</p>
+    </div>
+  </section>
+
+  <section class="seccion">
+    <div class="contenedor">
+      {productos.map((p) => (
+        <article class="producto" id={p.id}>
+          <img src={p.imagen} alt="" loading="lazy" />
+          <div>
+            <h2>{p.titulo}</h2>
+            {p.datos && <ul class="datos">{p.datos.map((d) => <li>{d}</li>)}</ul>}
+            <p>{p.resumen}</p>
+            <details>
+              <summary>Ver detalles</summary>
+              {p.detalle.map((t) => <p>{t}</p>)}
+              {p.incluye && (
+                <>
+                  <p><strong>Qué incluye</strong></p>
+                  <ul>{p.incluye.map((t) => <li>{t}</li>)}</ul>
+                </>
+              )}
+              {p.nota && <p class="nota">{p.nota}</p>}
+            </details>
+            <div class="botones">
+              {p.disponible ? (
+                <>
+                  <span class="estado disponible">Disponible</span>
+                  <a class="btn" href={p.enlaceCompra} target="_blank" rel="noopener">Comprar</a>
+                </>
+              ) : (
+                <>
+                  <span class="estado">Próxima apertura</span>
+                  <a class="btn btn-borde" href="/#contacto">Avísame cuando abra</a>
+                </>
+              )}
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="seccion seccion-alterna banda-cta">
+    <div class="contenedor">
+      <h2>¿Buscas clases personalizadas?</h2>
+      <p>También doy clases de programación y de física. Escríbeme y armamos un plan según lo que necesites.</p>
+      <a class="btn" href="/#contacto">Escríbeme</a>
+    </div>
+  </section>
+</Base>

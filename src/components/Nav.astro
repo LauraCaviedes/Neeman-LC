@@ -1,0 +1,38 @@
+---
+const enlaces = [
+  { href: '/#sobre-mi', texto: 'Sobre mí' },
+  { href: '/proyectos', texto: 'Proyectos' },
+  { href: '/blog', texto: 'Blog' },
+  { href: '/productos', texto: 'Cursos y productos' },
+  { href: '/#contacto', texto: 'Contacto' },
+];
+const actual = Astro.url.pathname.replace(/\/$/, '');
+---
+<header class="nav">
+  <div class="contenedor">
+    <a href="/" class="nav-logo">Laura Caviedes</a>
+    <button class="nav-boton" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">☰</button>
+    <ul class="nav-enlaces" id="menu">
+      {enlaces.map((e) => (
+        <li>
+          <a href={e.href} aria-current={actual !== '' && actual.startsWith(e.href) ? 'page' : undefined}>{e.texto}</a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</header>
+
+<script>
+  const boton = document.querySelector('.nav-boton');
+  const menu = document.getElementById('menu');
+  boton?.addEventListener('click', () => {
+    const abierto = menu?.classList.toggle('abierto');
+    boton.setAttribute('aria-expanded', String(abierto));
+  });
+  menu?.querySelectorAll('a').forEach((a) =>
+    a.addEventListener('click', () => {
+      menu.classList.remove('abierto');
+      boton?.setAttribute('aria-expanded', 'false');
+    })
+  );
+</script>
